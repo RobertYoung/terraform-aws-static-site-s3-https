@@ -112,7 +112,7 @@ jobs:
 
       - name: Generate SBOM
         id: checkov
-        uses: bridgecrewio/checkov-action@b782b35c8411ff565b881fba67ceebdb426d7dc4 # master
+        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # master
         with:
           output_format: cyclonedx_json
           output_file_path: results_cyclonedx.json,
@@ -144,7 +144,7 @@ jobs:
           mv ./results_cyclonedx.json ${{ steps.release-details.outputs.package_name }}.cdx.json
 
       - name: Attach SBOM and provenance to release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v2
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v2
         with:
           tag_name: ${{ steps.release-details.outputs.release_version }}
           files: |

@@ -29,7 +29,6 @@ This project adheres to standard open source community guidelines. Please be res
 ```
 ├── main.tf                 # Main module composition
 ├── variables.tf            # Input variables
-├── outputs.tf             # Output values
 ├── versions.tf            # Provider version constraints
 ├── providers.tf           # Provider configurations
 └── modules/

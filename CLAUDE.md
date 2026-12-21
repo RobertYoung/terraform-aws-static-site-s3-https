@@ -69,10 +69,11 @@ The module accepts these key variables:
 │   ├── cloudfront/           # CloudFront distribution
 │   ├── certificate-manager/  # ACM certificate management
 │   └── route53/              # DNS records
-└── mise.toml                 # Development tool versions (claude, node)
+└── mise.toml                 # Development tool versions (checkov, claude, cosign, oras, terraform, terraform-docs, tflint)
 ```
 
 Each module directory contains:
+- `README.md`: Module documentation
 - `main.tf`: Core resources
 - `variables.tf`: Module input variables
 - `outputs.tf`: Module outputs

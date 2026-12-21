@@ -30,10 +30,10 @@ terraform validate
 
 This Terraform module creates a complete static website hosting solution on AWS with the following architecture:
 
-- **S3 Module** (`module/s3/`): Creates an S3 bucket configured for static website hosting with public read access and AES256 encryption
-- **CloudFront Module** (`module/cloudfront/`): Sets up CloudFront distribution with HTTPS redirect, caching, and custom domain support
-- **Certificate Manager Module** (`module/certificate-manager/`): Handles SSL/TLS certificate creation and DNS validation using ACM (must be in us-east-1 region)
-- **Route53 Module** (`module/route53/`): Creates DNS A records pointing to the CloudFront distribution
+- **S3 Module** (`modules/s3/`): Creates an S3 bucket configured for static website hosting with public read access and AES256 encryption
+- **CloudFront Module** (`modules/cloudfront/`): Sets up CloudFront distribution with HTTPS redirect, caching, and custom domain support
+- **Certificate Manager Module** (`modules/certificate-manager/`): Handles SSL/TLS certificate creation and DNS validation using ACM (must be in us-east-1 region)
+- **Route53 Module** (`modules/route53/`): Creates DNS A records pointing to the CloudFront distribution
 
 ### Module Dependencies
 
@@ -64,8 +64,7 @@ The module accepts these key variables:
 ├── variables.tf              # Input variables with defaults
 ├── versions.tf               # Terraform and provider version constraints
 ├── providers.tf              # AWS provider configuration with us-east-1 alias
-├── outputs.tf                # Module outputs (currently empty)
-├── module/
+├── modules/
 │   ├── s3/                   # S3 bucket for static hosting
 │   ├── cloudfront/           # CloudFront distribution
 │   ├── certificate-manager/  # ACM certificate management

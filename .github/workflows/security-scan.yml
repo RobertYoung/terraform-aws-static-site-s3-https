@@ -36,7 +36,7 @@ jobs:
 
       - name: Run Checkov IaC Security Scan
         id: checkov
-        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # master
+        uses: bridgecrewio/checkov-action@172e92467db810283fc976574dcdd08a704bc432 # master
         with:
           output_format: sarif
           output_file_path: checkov-results.sarif
@@ -45,7 +45,7 @@ jobs:
           config_file: .checkov.yml
 
       - name: Upload Checkov results to GitHub Security
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         if: always()
         with:
           sarif_file: checkov-results.sarif
@@ -60,7 +60,7 @@ jobs:
           scanners: "vuln,secret"
 
       - name: Upload Trivy results to GitHub Security
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         if: always()
         with:
           sarif_file: trivy-results.sarif

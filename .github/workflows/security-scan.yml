@@ -19,7 +19,7 @@ jobs:
       security-events: write
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
@@ -36,7 +36,7 @@ jobs:
 
       - name: Run Checkov IaC Security Scan
         id: checkov
-        uses: bridgecrewio/checkov-action@172e92467db810283fc976574dcdd08a704bc432 # v12.3151.0
+        uses: bridgecrewio/checkov-action@e6dcf77fb15653b65b78419c571f77580f2471d1 # v12.3152.0
         with:
           output_format: sarif
           output_file_path: checkov-results.sarif
